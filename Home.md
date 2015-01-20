@@ -49,7 +49,9 @@ You should see a listing of the ten most recent emails in your inbox. Something 
     weeks ago: 0 days ago: 0 from: American Express<AmericanExpress@welcome.aexp.com> subject: We processed your    payment.
     weeks ago: 0 days ago: 0 from: Darren Hedges<Darren.Hedges@MadisonMarquette.com> subject: RE: D'oh!
     weeks ago: 0 days ago: 0 from: Patricia McBroom patricia@phch.org [phch-main]<phch-main-noreply@yahoogroups.com> subject: Re: [phch-main] March Wednesday against "Citizens United
- 
     weeks ago: 0 days ago: 0 from: Barbara Lynch<dancerbarb@phch.org> subject: PHCH Calendar
     11:18:27.094 INFO  org.emailscript.Emailscript$ - finished processing; result: null
     11:18:27.122 INFO  org.emailscript.mail.MailUtils$ - closing connections
+
+Congratulations! You have run your first script. Now try changing it to print out more emails, or emails from a different folder.
+
