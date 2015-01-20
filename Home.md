@@ -75,9 +75,15 @@ Let's try a variation of this script:
 
     def emails = MyEmail.getEmails()
     for(email in emails){
-        logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} \
-            from: ${email.from} subject:   ${email.subject} size: ${Helper.toBytes(email.size)}")}
+        logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} \
+            subject: ${email.subject} size: ${Helper.toBytes(email.size)}")}
 
-This script will pull all emails from you inbox. For each mails it logs the email's age in weeks and days. Add the from and subject fields and finally prints out the size of the message (formatted in KB's, MB's, etc.)
+This script will pull all emails from you inbox. For each mails it logs the email's age in weeks and days. Add the from and subject fields and finally prints out the size of the message (formatted in KB's, MB's, etc.).
+
+Note there are some injected objects into the script:
+
+* logger - this logs to both a file and the console. The log file is the name of the script ending with ".log". So in this case the log will be list.log
+* Helper - this object has various useful utilities. We are using its "toBytes()" function to nicely format byte values.
+
 
 
