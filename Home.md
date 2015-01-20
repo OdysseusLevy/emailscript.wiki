@@ -87,7 +87,7 @@ This script will pull all emails from you inbox. For each mails it logs the foll
 
 Note there are some injected objects into the script:
 
-* logger - this logs to both a file and the console. The log file is the name of the script ending with ".log". So in this case the log will be list.log
+* logger - this logs to both a file and the console. The log file is the name of the script ending with ".log". So in this case it's list.log
 * Helper - this object has various useful utilities. We are using its "toBytes()" function to nicely format byte values.
 
 
