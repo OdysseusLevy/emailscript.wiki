@@ -9,5 +9,5 @@ If you don't have java installed or if the version is less than 1.8 than please 
 Next, download the zip file
 [Go here](https://github.com/OdysseusLevy/emailscript/releases) to get the latest emailscript.zip
 
-Unzip the zip file and cd into the emailscript-<vesion> folder.
+Unzip the zip file and cd into the emailscript-[version] folder.
 
