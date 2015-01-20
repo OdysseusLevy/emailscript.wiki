@@ -78,7 +78,12 @@ Let's try a variation of this script:
         logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} \
             subject: ${email.subject} size: ${Helper.toBytes(email.size)}")}
 
-This script will pull all emails from you inbox. For each mails it logs the email's age in weeks and days. Add the from and subject fields and finally prints out the size of the message (formatted in KB's, MB's, etc.).
+This script will pull all emails from you inbox. For each mails it logs the following
+* weeks old this email is
+* days old this email is
+* from field
+* subject field
+* size of message (formatted in KB's, MB's, etc.).
 
 Note there are some injected objects into the script:
 
