@@ -29,6 +29,8 @@ For example, if you have a gmail email account the settings would look something
     password: Your password
     smtpHost: smtp.gmail.com
 
+You can add any yaml files you like and they will be available to your scripts. In the case of email accounts the first line has to be !EmailAccount so that yaml knows to create a special EmailAccount object. If you don't have a line like that at the top, Yaml will simply create a generic object (Maps and Lists).
+
 # Running scripts
 
 Your are now ready to run a script. Make sure you are in the emailscript folder and then run the command:
@@ -59,8 +61,22 @@ Let's take a look at the actual script:
 
     def emails = MyEmail.getEmails(10)                                                                                                                                                   
     for(email in emails){
-    println("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} subject: {email.subject}")
-    }
+    println("from: ${email.from} subject: {email.subject}") }
 
-Now try changing it to print out more emails, or emails from a different folder.
+The "MyEmail" variable comes from your config file. You control the name that appears in your script in one of two ways. If there is a "nickname" property, Emailscript uses that. Otherwise Emailscript will use the filename of the .yml file.
+
+If you change the nickname to, say, "Gmail" then your script would then need to look like this:
+
+    def emails = Gmail.getEmails(10)                                                                                                                                                   
+    for(email in emails){
+    println("from: ${email.from} subject: {email.subject}") }
+
+Let's try a variation of this script:
+
+    def emails = MyEmail.getEmails()
+    for(email in emails){
+        logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} subject:   ${email.subject} size: ${Helper.toBytes(email.size)}")}
+
+This script will pull all emails from you inbox. For each mails it logs the email's age in weeks and days. Add the from and subject fields and finally prints out the size of the message (formatted in KB's, MB's, etc.)
+
 
