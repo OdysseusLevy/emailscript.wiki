@@ -75,7 +75,8 @@ Let's try a variation of this script:
 
     def emails = MyEmail.getEmails()
     for(email in emails){
-        logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} subject:   ${email.subject} size: ${Helper.toBytes(email.size)}")}
+        logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} \
+            from: ${email.from} subject:   ${email.subject} size: ${Helper.toBytes(email.size)}")}
 
 This script will pull all emails from you inbox. For each mails it logs the email's age in weeks and days. Add the from and subject fields and finally prints out the size of the message (formatted in KB's, MB's, etc.)
 
