@@ -53,5 +53,14 @@ You should see a listing of the ten most recent emails in your inbox. Something 
     11:18:27.094 INFO  org.emailscript.Emailscript$ - finished processing; result: null
     11:18:27.122 INFO  org.emailscript.mail.MailUtils$ - closing connections
 
-Congratulations! You have run your first script. Now try changing it to print out more emails, or emails from a different folder.
+Congratulations! You have run your first script. 
+
+Let's take a look at the actual script:
+
+    def emails = MyEmail.getEmails(10)                                                                                                                                                   
+    for(email in emails){
+    println("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} subject: {email.subject}")
+    }
+
+Now try changing it to print out more emails, or emails from a different folder.
 
