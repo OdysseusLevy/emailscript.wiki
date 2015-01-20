@@ -25,7 +25,7 @@ For example, if you have a gmail email account the settings would look something
     !EmailAccount
     nickname: MyEmail
     imapHost: imap.gmail.com
-    user: odysseus@gmail.com
-    password: <Odysseus's password>
+    user: your-account@gmail.com
+    password: Your password
     smtpHost: smtp.gmail.com
 
