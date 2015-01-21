@@ -1,6 +1,8 @@
-I personally learn best from examples. So in this section I'm going to show you a number of example scripts so you get a feel for how the system works. I'm actually using many of these scripts -- my email would be unusable without them.
+I personally learn best from examples. I'm actually using many of these scripts -- my email would be unusable without them.
 
 I'm most comfortable using Groovy so that is what the examples are written in. I would love to get translations of the groovy scripts into other languages.
+
+This page is a general description of what the scripts do. Click on the links to dive into an explanation of the code.
 
 ## Counting 
 
