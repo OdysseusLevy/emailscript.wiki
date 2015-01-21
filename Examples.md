@@ -16,7 +16,16 @@ You will get an email report that shows you the top 200 email senders. This scri
  TBD
 
 ## Daily cleanup
-  TBD
+
+This script is intended to be run daily, hence the name. The basic goal of this script is to clean out your inbox and folders. You can treat some emails like notifications. That is, you only see, say, the most recent 2 notifications from any one sender (eg. your bank, or Amazon) all the others get moved to a "Notifications" folder. If any emails in the folder are over, say, 6 months old they get deleted.
+
+Here is how the script works:
+
+* Uses a config file called "MailRules"
+* Uses the MailRules bean to categorize emails. This is primarily done using the sender email, but you can also use the subject.
+* Runs through the various folders looking for emails that have been manually moved to that folder, and then recatogerizes them
+* If there is a time limit for a folder, deletes any mails older than that time limit
+* Runs through the inbox looking for emails that need to be moved.
 
 ## Continously scan
   TBD
