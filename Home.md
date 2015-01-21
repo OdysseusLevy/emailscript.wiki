@@ -92,5 +92,7 @@ Note there are some injected objects into the script:
 * logger - this logs to both a file and the console. The log file is the name of the script ending with ".log". So in this case it's list.log
 * Helper - this object has various useful utilities. We are using its "toBytes()" function to nicely format byte values.
 
+## Next steps
 
+I've added a number of useful, working scripts. They represent a some good examples of how to use the system. [This page]("Samples") discusses them.
 
