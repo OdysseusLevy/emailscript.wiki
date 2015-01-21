@@ -1,24 +1,26 @@
 # Getting Started
 
-First make sure you have java 1.8 installed. Run the following to check the version:
+## Need Java 1.8
+
+First make sure you have java 1.8 installed. 
+
+Run the following to check the version:
 
     java -version
 
-If you don't have java installed or if the version is less than 1.8 than please [Install Java](https://java.com/en/download/)
+If you don't have java installed or if the version is less than 1.8 than please 
+[Install Java](https://java.com/en/download/)
 
 Next, download the zip file.
 [Go here](https://github.com/OdysseusLevy/emailscript/releases) to get the latest emailscript.zip
 
-Unzip the zip file and cd into the emailscript folder.
+Unzip the zip file. It will create a directory called "emailscript". Cd into this directory.
 
-Edit the config/MyEmail.yml file:
+## Config
 
-    !EmailAccount
-    nickname: MyEmail
-    imapHost: <ImapHost>
-    user: <User@MyDomain>
-    password: <Password>
-    smtpHost: <SmtpHost>
+At a minimum you need to tell Emailscript how to log in to your email server. All config files are kept in the config directory. A sample Email Account config file is included in the samples. 
+
+Edit the config/MyEmail.yml file. Put in your server's IMAP (and optionally SMTP) host
 
 For example, if you have a gmail email account the settings would look something like:
 
