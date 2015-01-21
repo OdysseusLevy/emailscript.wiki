@@ -16,7 +16,7 @@ Next, download the zip file.
 
 Unzip the zip file. It will create a directory called "emailscript". Cd into this directory.
 
-## Config
+## Configuration
 
 At a minimum you need to tell Emailscript how to log in to your email server. All config files are kept in the config directory. A sample Email Account config file is included in the samples. 
 
