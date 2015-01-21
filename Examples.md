@@ -1,6 +1,6 @@
-I personally learn best from examples. I'm actually using many of these scripts -- my email would be unusable without them.
+I've included a number of useful scripts as examples. I'm actually using many of these scripts -- my email would be unusable without them.
 
-I'm most comfortable using Groovy so that is what the examples are written in. I would love to get translations of the groovy scripts into other languages.
+I'm most comfortable using Groovy so that is what the examples are written in. I did basic verifications that javascript and ruby work, but I have not gotten much further than that. I would love to get translations of the groovy scripts into other languages.
 
 This page is a general description of what the scripts do. Click on the links to dive into an explanation of the code.
 
