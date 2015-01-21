@@ -94,5 +94,5 @@ Note there are some injected objects into the script:
 
 ## Next steps
 
-I've added a number of useful, working scripts. They represent a some good examples of how to use the system. [This page]("https://github.com/OdysseusLevy/emailscript/wiki/Samples") discusses them.
+I've added a number of useful, working scripts. They represent a some good examples of how to use the system. [Go here]("https://github.com/OdysseusLevy/emailscript/wiki/Samples") to get an overview of the samples.
 
