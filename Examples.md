@@ -12,9 +12,6 @@ If you run
 
 You will get an email report that shows you the top 200 email senders. This script simply counts up how many emails you have in your inbox, so it is pretty safe. Try it. Once you've run it, check your inbox to see the result.
 
-## Using Google Contacts to whitelist
- TBD
-
 ## Daily cleanup
 
 This script is intended to be run daily, hence the name. The basic goal of this script is to clean out your inbox and folders. You can treat some emails like notifications. That is, you only see, say, the most recent 2 notifications from any one sender (eg. your bank, or Amazon) all the others get moved to a "Notifications" folder. If any emails in the notifications folder are over, say, 3 months old they get deleted. This is all configured in the MailRules bean.
@@ -33,12 +30,20 @@ Your can run it like this
 
     java -jar emailscript.jar -dryrun daily.groovy
 
+## Using Google Contacts to whitelist
+ 
+This script lets you add all of your Google Contacts to your whitelist. 
+
+-- script needs to be added --
+
 ## Continously scan
 
 This script runs continously. It scans three folders: Inbox, Sent, Junk (or whatever your Spam folder is). Any mail that is sent instantly causes all recipients to get whitelisted. Any mail that is manually moved into the Junk folder is instantly blacklisted. 
 
 Any emails that show up in the Inbox that are blacklisted instantly get moved to Junk. If you have MailRules.hardcore == true, then any mails that are not explicitly whitelisted are sent to either Junk or Bulk depending on whether or not they have verified headers.
 
-This is the script I personally use the most. 
+This is the script I personally use the most. Again, I recommend using the -dryrun flag.
+
+    java -jar emailscript.jar -dryrun scan.groovy
 
 
