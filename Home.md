@@ -1,6 +1,6 @@
 # Getting Started
 
-## Need Java 1.8
+## Requires Java 1.8
 
 First make sure you have java 1.8 installed. 
 
