@@ -1,12 +1,14 @@
-I've included a number of useful scripts as examples. I'm actually using many of these scripts -- my email would be unusable without them.
+I've included a number of useful scripts as examples. I'm actually using most of these scripts -- my email would be unusable without them.
 
-I'm most comfortable using Groovy so that is what the examples are written in. I did basic verifications that javascript and ruby work, but I have not gotten much further than that. I would love to get translations of the groovy scripts into other languages.
+I'm most comfortable using Groovy so that is what the examples are written in. I would love it if someone did translations of these scripts into other languages.
 
 This page is a general description of what the scripts do. Click on the links to dive into an explanation of the code.
 
 ## Counting 
 
-When I started I had an email problem. I had several thousands in my Inbox and it would have been many times more if I didn't automatically sweep mails over 6 months old into an archive. The very first question to get answered who was clogging up my inbox?
+I wrote Emailscript because I had an email problem. I had thousands of emails in my Inbox and it was getting harder and harder to actually see what was important.
+
+The very first question to get answered was who is clogging up my inbox?
 
 If you run
 
