@@ -12,17 +12,6 @@ This is a good script to start with because it is so simple. It just logs what i
 
 [List-Verbose](https://github.com/OdysseusLevy/emailscript/blob/master/examples/list-verbose.groovy)
 
-## Whitelist
- 
-This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
-
-    !GoogleContacts
-    account: <myaccount>@gmail.com
-    password: <mypassword>                                                                                                                                                                                                  
-    nickname: GoogleContacts
-
-[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
-
 ## Counting 
 
 I wrote Emailscript because I had an email problem. I had thousands of emails in my Inbox and it was getting harder and harder to actually see what was important.
@@ -36,6 +25,18 @@ If you run
 You will get an email report that shows you the top 200 email senders. This script simply counts up how many emails you have in your inbox, so it is pretty safe. Try it. Once you've run it, check your inbox to see the result.
 
 [Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/counts.groovy)
+
+
+## Whitelist
+ 
+This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
+
+    !GoogleContacts
+    account: <myaccount>@gmail.com
+    password: <mypassword>                                                                                                                                                                                                  
+    nickname: GoogleContacts
+
+[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
 
 ## Daily cleanup
 
