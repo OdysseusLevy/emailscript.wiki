@@ -9,10 +9,10 @@ This page is a general description of what the scripts do. Click on the links to
  
 This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
 
-      !GoogleContacts
-      account: <myaccount>@gmail.com
-      password: <mypassword>                                                                                                                                                                                                  
-      nickname: GoogleContacts
+    !GoogleContacts
+    account: <myaccount>@gmail.com
+    password: <mypassword>                                                                                                                                                                                                  
+    nickname: GoogleContacts
 
 [Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
 
