@@ -18,7 +18,7 @@ Unzip the zip file. It will create a directory called "emailscript". Cd into thi
 
 ## Configuration
 
-At a minimum you need to tell Emailscript how to log in to your email server. All config files are kept in the config directory. A sample Email Account config file is included in the samples. 
+At a minimum you need to tell Emailscript how to log in to your email server. All config files are kept in the config directory. A sample Email Account config file is included in the examples. 
 
 Edit the config/MyEmail.yml file. Put in your server's IMAP (and optionally SMTP) host
 
