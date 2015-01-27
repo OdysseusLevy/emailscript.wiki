@@ -2,7 +2,7 @@ I've included a number of useful scripts as examples. I'm actually using most of
 
 I'm most comfortable using Groovy so that is what the examples are written in. I would love it if someone did translations of these scripts into other languages.
 
-This page is a general description of what the scripts do. Click on the links to dive into an explanation of the code.
+This page is a general description of what the scripts do. Click on the links see the actual code.
 
 ## List
 
