@@ -4,6 +4,18 @@ I'm most comfortable using Groovy so that is what the examples are written in. I
 
 This page is a general description of what the scripts do. Click on the links to dive into an explanation of the code.
 
+
+## Using Google Contacts to whitelist
+ 
+This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
+
+      !GoogleContacts
+      account: <myaccount>@gmail.com
+      password: <mypassword>                                                                                                                                                                                                  
+      nickname: GoogleContacts
+
+[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
+
 ## Counting 
 
 I wrote Emailscript because I had an email problem. I had thousands of emails in my Inbox and it was getting harder and harder to actually see what was important.
@@ -37,12 +49,6 @@ Your can run it like this
     java -jar emailscript.jar -dryrun daily.groovy
 
 [Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/daily.groovy)
-
-## Using Google Contacts to whitelist
- 
-This script lets you add all of your Google Contacts to your whitelist. 
-
-[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
 
 ## Continously scan
 
