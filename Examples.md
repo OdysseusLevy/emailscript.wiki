@@ -9,6 +9,7 @@ This page is a general description of what the scripts do. Click on the links to
 This is sort of a hello world example. It simply lists out your emails
 
 [List](https://github.com/OdysseusLevy/emailscript/blob/master/examples/list.groovy)
+
 [List-Verbose](https://github.com/OdysseusLevy/emailscript/blob/master/examples/list-verbose.groovy)
 ## Whitelist
  
