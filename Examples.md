@@ -6,11 +6,12 @@ This page is a general description of what the scripts do. Click on the links to
 
 ## List
 
-This is sort of a hello world example. It simply lists out your emails
+This is a good script to start with because it is so simple. It just logs what is in your inbox.
 
 [List](https://github.com/OdysseusLevy/emailscript/blob/master/examples/list.groovy)
 
 [List-Verbose](https://github.com/OdysseusLevy/emailscript/blob/master/examples/list-verbose.groovy)
+
 ## Whitelist
  
 This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
