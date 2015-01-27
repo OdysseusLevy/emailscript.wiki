@@ -16,11 +16,11 @@ If you run
 
 You will get an email report that shows you the top 200 email senders. This script simply counts up how many emails you have in your inbox, so it is pretty safe. Try it. Once you've run it, check your inbox to see the result.
 
--- Add code link here --
+[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/counts.groovy)
 
 ## Daily cleanup
 
-This script is intended to be run daily, hence the name. The basic goal of this script is to clean out your inbox and folders. You can treat some emails like notifications. That is, you only see, say, the most recent 2 notifications from any one sender (eg. your bank, or Amazon) all the others get moved to a "Notifications" folder. If any emails in the notifications folder are over, say, 3 months old they get deleted. This is all configured in the MailRules bean.
+You run this script daily, hence the name. This script cleans out your inbox and folders.Some emails are treated like notifications. That is, you only see, say, the most recent 2 notifications from any one sender (eg. your bank, or Amazon) all the older ones get moved to a "Notifications" folder. If any emails in the notifications folder are over, say, 3 months old they get deleted. This is all configured in the MailRules bean.
 
 Here is how the script works:
 
@@ -36,12 +36,13 @@ Your can run it like this
 
     java -jar emailscript.jar -dryrun daily.groovy
 
--- Add code link here --
+[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/daily.groovy)
+
 ## Using Google Contacts to whitelist
  
 This script lets you add all of your Google Contacts to your whitelist. 
 
--- script needs to be added --
+[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
 
 ## Continously scan
 
@@ -49,8 +50,8 @@ This script runs continously. It scans three folders: Inbox, Sent, Junk (or what
 
 Any emails that show up in the Inbox that are blacklisted instantly get moved to Junk. If you have MailRules.hardcore == true, then any mails that are not explicitly whitelisted are sent to either Junk or Bulk depending on whether or not they have verified headers.
 
-This is the script I personally use the most. Again, I recommend using the -dryrun flag.
+This is the script I personally use the most. Again, I recommend using the -dryrun flag first.
 
     java -jar emailscript.jar -dryrun scan.groovy
 
--- Add code link here --
+[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/scan.groovy)
