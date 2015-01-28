@@ -96,7 +96,7 @@ Note there are some injected objects into the script:
 
 I've added a number of useful, working scripts. 
 
-[Go here](https://github.com/OdysseusLevy/emailscript/wiki/Samples) to get an overview of the samples.
+[Go here](https://github.com/OdysseusLevy/emailscript/wiki/Examples) to see them.
 
 
 
