@@ -283,15 +283,13 @@ The script checks that folders actually exist using:
     
      if (!MyEmail.hasFolder(folder)){
 
-
+**Running the code**
 
 This script actually moves things around so, I recommend you use the -dryrun flag when trying it out. This flag means that moves and deletes are only logged -- no emails will actually get moved or deleted.
 
 Your can run it like this
 
     java -jar emailscript.jar -dryrun daily.groovy
-
-[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/daily.groovy)
 
 ## Continously scan
 
