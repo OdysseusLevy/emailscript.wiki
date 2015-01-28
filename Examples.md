@@ -1,12 +1,10 @@
-I've included a number of useful scripts as examples. I'm actually using most of these scripts -- my email would be unusable without them.
+I've included a number of useful scripts as examples. I'm actually using all of these scripts -- my email would be unusable without them.
 
 I'm most comfortable using Groovy so that is what the examples are written in. I would love it if someone did translations of these scripts into other languages.
 
-This page is a general description of what the scripts do. Click on the links see the actual code.
-
 ## List
 
-This is a good script to start with because it is so simple. It just logs what is in your inbox.
+This is a good script to start with because it is so simple. It just logs what is in your inbox. I already talk about them in the overview, so here is the code:
 
 [List](https://github.com/OdysseusLevy/emailscript/blob/master/examples/list.groovy)
 
@@ -23,6 +21,65 @@ If you run
     java -jar emailscript.jar counts.groovy
 
 You will get an email report that shows you the top 200 email senders. This script simply counts up how many emails you have in your inbox, so it is pretty safe. Try it. Once you've run it, check your inbox to see the result.
+
+
+Here is the code: 
+
+    class Count {
+      static linecount = 0
+
+      Count(email, formatHelper) {
+        from = email.from.toString()
+        helper = formatHelper  // Global script variables like Helper are not accessible inside a class
+      }
+
+      def helper
+      def from
+      def count = 0
+      def read = 0
+      def size = 0
+      def backgroundColor() {
+        (linecount++ % 2 == 0)? "#cef;":"#fff"
+      }
+
+      def sizeInBytes() { helper.toBytes(size)}
+      def percentRead() { helper.toPercent(read,count)}
+
+      def String toString() {" count: ${count} read: ${read}"}
+    }
+
+    def folder = "Inbox"
+    def emails = MyEmail.getEmails(folder)
+    def counts = [:]
+
+    def increment(counts, email) {
+      def currentCount = counts[email.from] ?: new Count(email, Helper)
+      currentCount.count++
+      currentCount.size += email.size
+      if (email.isRead)
+        currentCount.read++
+      counts[email.from] = currentCount
+    }
+
+    logger.info ("found ${emails.length} emails")
+
+    for ( email in emails) {
+      increment(counts, email)
+    }
+
+    def sorted = counts.sort {-it.value.count} //sort from highest to lowest
+    sorted = sorted.values().toList()
+
+    def result = sorted.size() <= 200 ? sorted : sorted[0..199] // truncate if too large
+
+    def html = Helper.execute("table.ms", [folder: folder, size: emails.size(), counts: result])
+
+    def mail = MyEmail.newMail()
+    mail.setSubject("Counts")
+    mail.setHtml(html)
+    //mail.setTo("myemail@myhost.com")  // Set this if you want to send to a different email address
+
+    MyEmail.send(mail)
 
 [Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/counts.groovy)
 
