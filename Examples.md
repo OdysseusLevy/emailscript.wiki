@@ -226,6 +226,8 @@ This script is meant to be run daily, hence the name. This script cleans out you
         email.from.getValue("Category")
     }
 
+The script starts with **Helper.requires(["MyEmail","MailRules"])**. This is completely optional -- it simply makes sure that the objects "MyEmail" and "MailRules" are present. I consider it a kind of documentation.
+
 This script demonstrates how to make a general purpose script that is configured using a .yml file added to the config directory.
 
 In this case the config file is called "MailRules"
@@ -271,9 +273,17 @@ In this case the config file is called "MailRules"
             inboxDays: 7
             whitelist: true
 
-MailRules.CategoryRules represents a list of objects
+This is a standard yaml file. 
 
-MailRules.Categories represents a map of objects. Some of the keys are "friends", "Social", "Junk", etc.
+**MailRules.CategoryRules** represents a list of objects. The script runs through these objects to determine what category an email falls into.
+
+**MailRules.Categories** represents a map of objects. The script uses this to determine what categories we are working with. Note that, for convenience the script is assuming that their is a corresponding folder for each category name. So, for example we are assuming that there are friends, Social, Junk, etc. folders.
+
+The script checks that folders actually exist using:
+    
+     if (!MyEmail.hasFolder(folder)){
+
+
 
 This script actually moves things around so, I recommend you use the -dryrun flag when trying it out. This flag means that moves and deletes are only logged -- no emails will actually get moved or deleted.
 
