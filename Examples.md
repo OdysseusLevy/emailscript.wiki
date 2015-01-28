@@ -48,7 +48,6 @@ Here is the code:
       def String toString() {" count: ${count} read: ${read}"}
     }
 
-    def folder = "Inbox"
     def emails = MyEmail.getEmails(folder)
     def counts = [:]
 
@@ -60,8 +59,6 @@ Here is the code:
         currentCount.read++
       counts[email.from] = currentCount
     }
-
-    logger.info ("found ${emails.length} emails")
 
     for ( email in emails) {
       increment(counts, email)
@@ -81,9 +78,12 @@ Here is the code:
 
     MyEmail.send(mail)
 
-[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/counts.groovy)
+### Basic idea
 
-
+This script runs through all emails in the Inbox folder and for each email sender keeps a count of
+* total number
+* total size in bytes
+* total read
 ## Whitelist
  
 This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
