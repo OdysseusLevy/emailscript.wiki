@@ -295,12 +295,126 @@ Your can run it like this
 
 ## Continously scan
 
-This script runs continously. It scans three folders: Inbox, Sent, Junk (or whatever your Spam folder is). Any mail that is sent instantly causes all recipients to get whitelisted. Any mail that is manually moved into the Junk folder is instantly blacklisted. 
+This is the script I use the most. This script runs continously. It scans three folders: Inbox, Sent, Junk (or whatever your Spam folder is). Any mail that is sent instantly causes all recipients to get whitelisted. Any mail that is manually moved into the Junk folder is instantly blacklisted. 
 
-Any emails that show up in the Inbox that are blacklisted instantly get moved to Junk. If you have MailRules.hardcore == true, then any mails that are not explicitly whitelisted are sent to either Junk or Bulk depending on whether or not they have verified headers.
+If you have MailRules.hardcore == true, then any mails that are not explicitly whitelisted are sent to either Junk or Bulk depending on whether or not they have verified headers.
 
-This is the script I personally use the most. Again, I recommend using the -dryrun flag first.
+    Helper.requires(["MyEmail","MailRules"])
+
+    //
+    // Spam
+    //
+
+    def spamFolder = MailRules.Spam?.folder
+
+    // Check for spam
+
+    if (spamFolder) {
+
+        MyEmail.scanFolder(spamFolder){ emails ->
+            for (email in emails) {
+                email.from.removeTag("whitelist")
+                email.from.setValue("Category", spamFolder)
+            }
+        }
+    }
+
+    //
+    // Sent message recipients are whitelisted
+    //
+
+    MyEmail.scanFolder("Sent"){ emails ->
+        logger.info("scanning sent emails")
+
+        for(email in emails) {
+            def sentTo = email.to + email.cc + email.bcc
+            logger.info("mail sent to $sentTo, subject ${email.subject}")
+
+            for (who in sentTo){
+                who.addTag("Sent")
+                who.addTag("whitelist")
+            }
+        }
+    }
+
+    //
+    // Inbox
+    //
+
+    def getCategoryName(email) {
+        if (MailRules.CategoryRules) {
+            for(rule in MailRules.CategoryRules) {
+                if (rule.subjectContains && email.subject.toLowerCase().contains(rule.subjectContains.toLowerCase()))
+                    return rule.category
+                if (rule.host && email.from.host == rule.host)
+                    return rule.category
+            }
+        }
+
+        email.from.getValue("Category")
+    }
+
+    def isBlacklisted(category, email) {
+        if (category)
+            category.blacklist == true
+        else if (MailRules.Hardcore)
+            !email.from.hasTag("whitelist")
+        else
+            email.from.hasTag("blacklist")
+    }
+
+    MyEmail.scanFolder("Inbox"){emails ->
+
+        for(email in emails){
+
+            def categoryName = getCategoryName(email)
+            def category = MailRules.Categories[categoryName]
+
+            def isBlacklisted = isBlacklisted(category, email)
+
+            if (MailRuiles.Hardcore&& !isBlacklisted && !email.from.hasTag("whitelist")){
+                logger.info("whitelisting $email.from")
+                email.from.addTag("whitelist")
+            }
+
+            logger.info("Inbox; from: $email.from subject: ${email.subject} category: $categoryName blacklisted?: ${isBlacklisted}")
+
+            // Check for mails manually moved back into Inbox
+
+            if (email.moveHeader) {
+                logger.info("Manually moved back into Inbox from  ${email.moveHeader}")
+                email.from.addTag("whitelist")
+                email.from.setValue("Category", "")
+            }
+            else if (isBlacklisted){
+                if (category)
+                    email.moveTo(categoryName)
+                else if (MailRules.BulkFolder && email.isVerifiedHost)
+                    email.moveTo(MailRules.BulkFolder)
+                else
+                    email.moveTo(spamFolder)
+            }
+
+        }
+    }
+
+The coolest thing about this script is the scan function.
+
+        MyEmail.scanFolder(spamFolder){ emails ->
+            for (email in emails) {
+                email.from.removeTag("whitelist")
+                email.from.setValue("Category", spamFolder)
+            }
+        }
+
+When you call **scanFolder** with a closure (callback function), Emailscript launches a thread to continously scan for new emails in that folder. 
+
+**scanFolder** guarantees that (unless you tell it not to), the closure will process all emails in that folder. So the very first time you call it your script will get called right away with all the emails in that folder. Then it will sit and wait for new emails. When one appears your script will be immediately called again.
+
+If you stop the progran and run it later, **scanFolder** remembers the last email you processed and sends your script any emails that have arrived since then. Again, the guarantee is that your script will see all emails in the folder.
+
+**Running the script**
+
+If you are just getting started, I recommend using the -dryrun flag first.
 
     java -jar emailscript.jar -dryrun scan.groovy
-
-[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/scan.groovy)
