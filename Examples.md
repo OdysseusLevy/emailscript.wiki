@@ -8,8 +8,9 @@ This is a good script to start with because it is so simple. It just logs what i
 
     def emails = MyEmail.getEmails()
     for(email in emails){
-      logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} subject: ${email.subject} " +
-              "is read?: ${email.isRead} size: ${Helper.toBytes(email.size)}")
+      logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo}" +
+                  "from: ${email.from} subject: ${email.subject} " +
+                  "is read?: ${email.isRead} size: ${Helper.toBytes(email.size)}")
     }
 
 ## Counting 
