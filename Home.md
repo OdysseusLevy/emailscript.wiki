@@ -94,9 +94,9 @@ Note there are some injected objects into the script:
 
 ## Next steps
 
-I've added a number of useful, working scripts. 
+I've added a number of useful, working scripts. They demonstrate all the core features of Emailscript.
 
-[Go here](https://github.com/OdysseusLevy/emailscript/wiki/Examples) to see them.
+[Go here](https://github.com/OdysseusLevy/emailscript/wiki/Examples) to start exploring them.
 
 
 
