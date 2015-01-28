@@ -22,7 +22,6 @@ If you run
 
 You will get an email report that shows you the top 200 email senders. This script simply counts up how many emails you have in your inbox, so it is pretty safe. Try it. Once you've run it, check your inbox to see the result.
 
-
 Here is the code: 
 
     class Count {
@@ -78,12 +77,24 @@ Here is the code:
 
     MyEmail.send(mail)
 
-### Basic idea
-
 This script runs through all emails in the Inbox folder and for each email sender keeps a count of
 * total number
 * total size in bytes
 * total read
+
+It uses the (supplied by Emailscript) Helper object to run the data through the table.ms template:
+    
+    def html = Helper.execute("table.ms", [folder: folder, size: emails.size(), counts: result])
+
+It then sends out a mail with that generated html:
+
+    def mail = MyEmail.newMail()
+    mail.setSubject("Counts")
+    mail.setHtml(html)
+    //mail.setTo("myemail@myhost.com")  // Set this if you want to send to a different email address
+
+    MyEmail.send(mail)
+
 ## Whitelist
  
 This simple script lets you add all of your Google Contacts to your whitelist. It requires that you have a config file that looks something like:
@@ -93,7 +104,22 @@ This simple script lets you add all of your Google Contacts to your whitelist. I
     password: <mypassword>                                                                                                                                                                                                  
     nickname: GoogleContacts
 
-[Code](https://github.com/OdysseusLevy/emailscript/blob/master/examples/whitelistContacts.groovy)
+Here is the code:
+
+    for( who in GoogleContacts.emails) {
+
+      if (!who.hasTag("whitelist")) {
+        logger.info("Adding to whitelist: $who")
+        who.addTag("whitelist")
+      }
+      else{
+        logger.info("already whitelisted: $who")
+      }
+    }
+
+The code runs through all contacts found and adds a "whitelist" tag to any contacts that don't already have the tag.
+
+Emailscript uses a Who object to represent people.
 
 ## Daily cleanup
 
