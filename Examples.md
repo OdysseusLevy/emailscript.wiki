@@ -236,7 +236,15 @@ This script is meant to be run daily, hence the name. This script cleans out you
         email.from.getValue("Category")
     }
 
-The script starts with **Helper.requires(["MyEmail","MailRules"])**. This is completely optional -- it simply makes sure that the objects "MyEmail" and "MailRules" are present. I consider it a kind of documentation.
+**Helper.requires(["MyEmail","MailRules"])**. 
+
+This is completely optional -- it simply makes sure that the objects "MyEmail" and "MailRules" are present. I consider it a kind of documentation.
+
+**Values**
+
+In addition to tags, you can set values on a [Who](http://odysseuslevy.github.io/emailscript/docs/index.html#org.emailscript.api.Who) object. This is simply a way to add named values. In this script we are adding "Category" values to the Who object. We are then using the categories to make decisions about what to do with an given email.
+
+**Configuration**
 
 This script demonstrates how to make a general purpose script that is configured using a .yml file added to the config directory.
 
@@ -267,12 +275,12 @@ In this case the config file is called "MailRules"
         Notifications:
             inboxMax: 2
             whitelist: true
+            folderDays: 60
         Newsletters:
             inboxMax: 2
             whitelist: true
         Bulk:
             folderDays: 60
-
         Junk:
             folderDays: 45
         Social:
