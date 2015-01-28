@@ -120,9 +120,16 @@ Here is the code:
       }
     }
 
+**Who**
+
+Emailscript represents people using a [Who](http://odysseuslevy.github.io/emailscript/docs/index.html#org.emailscript.api.Who) object. It simply contains one email and a name. The GoogleContacts api returns a different [Who](http://odysseuslevy.github.io/emailscript/docs/index.html#org.emailscript.api.Who) object for each email it finds. So if you have multiple emails for one person, this api will return multiple [Who](http://odysseuslevy.github.io/emailscript/docs/index.html#org.emailscript.api.Who) objects for that person.
+
+**Tags**
+
+Emailscript allows you to add "tags" to a Who object. This is extremely useful for things like whitelists and blacklists.
+
 The code runs through all contacts found and adds a "whitelist" tag to any contacts that don't already have the tag.
 
-Emailscript uses a Who object to represent people.
 
 ## Daily cleanup
 
