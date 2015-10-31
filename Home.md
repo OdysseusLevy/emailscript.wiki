@@ -110,7 +110,7 @@ Note there are some injected objects in this script:
 
 ## More about config
 
-Any yaml files in your config directory is available to any of your scripts. The constructed yaml object gets the name specified by the nickname field (or the file name if there is no nickname field). 
+Any yaml file in your config directory is available to any of your scripts. The constructed yaml object gets the name specified by the nickname field (or the file name if there is no nickname field). 
 
 The first line in MyMail.yml is !EmailAccount because for some built in types, we create custom objects. In this case it is the EmailAccount object that lets us read and send emails.
 
