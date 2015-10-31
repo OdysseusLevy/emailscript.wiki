@@ -16,9 +16,11 @@ This is a good script to start with because it is so simple. It just logs what i
 
 I wrote Emailscript because I had an email problem. I had thousands of emails in my Inbox and it was getting harder and harder to actually see what was important.
 
-The very first question to get answered was who is clogging up my inbox?
+The very first question to answer was, "Who is clogging up my inbox?"
 
-For this one you need to copy over examples/counts.groovy and examples/table.ms (this is for templating the results)
+For this one you need to copy over both examples/counts.groovy and examples/table.ms
+
+table.ms is a mustache template to format the results.
 
 If you run
 
