@@ -20,13 +20,13 @@ Create a directory where you want to do your emailscript and then copy the .jar 
 
 ## Configuration
 
-At a minimum you need to tell Emailscript how to log in to your email server. Emailscript uses yaml files to handle configurations. Yaml, if you are unfamiliar with it, is like an improved JSON.
+Emailscript needs to know how to log in to your email server. Emailscript uses yaml files to handle configurations like this. Yaml, if you are unfamiliar with it, is like an improved JSON.
 
 All config files are kept in the config directory. A sample Email Account config file is included in examples/config directory.
 
-Create a config directory. Copy the examples/config/MyEmail.yml file to this directory.
+Create a config directory inside your emailscript folder. Copy the examples/config/MyEmail.yml file to this directory.
 
-Fill in the appropriate values for MyEmail.yml.
+Fill in the appropriate values for your config/MyEmail.yml.
 
 For example, if you have a gmail email account the settings would look something like:
 
