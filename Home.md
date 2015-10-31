@@ -11,18 +11,22 @@ Run the following to check the version:
 If you don't have java installed or if the version is less than 1.8 than please 
 [Install Java](https://java.com/en/download/)
 
-Next, download the zip file.
-[Go here](https://github.com/OdysseusLevy/emailscript/releases) to get the latest emailscript.zip
+## Download the .jar file
 
-Unzip the zip file. It will create a directory called "emailscript". Cd into this directory.
+Next, download the jar file.
+[Go here](https://github.com/OdysseusLevy/emailscript/releases) to get the latest emailscript.jar
+
+Create a directory where you want to do your emailscript and then copy the .jar file there.
 
 ## Configuration
 
-At a minimum you need to tell Emailscript how to log in to your email server. Emailscript uses yaml files to handle configurations. Yaml, if you are unfamiliar with it, is like an improved json.
+At a minimum you need to tell Emailscript how to log in to your email server. Emailscript uses yaml files to handle configurations. Yaml, if you are unfamiliar with it, is like an improved JSON.
 
 All config files are kept in the config directory. A sample Email Account config file is included in examples/config directory.
 
-Create a config/MyEmail.yml file. Put in your server's IMAP (and optionally SMTP) host
+Create a config directory. Copy the examples/config/MyEmail.yml file to this directory.
+
+Fill in the appropriate values for MyEmail.yml.
 
 For example, if you have a gmail email account the settings would look something like:
 
@@ -33,15 +37,18 @@ For example, if you have a gmail email account the settings would look something
     password: Your password
     smtpHost: smtp.gmail.com
 
-Note that any yaml files in your config directory are available to any of your scripts. The constructed yaml object gets the name specified by the nickname field (or the file name if there is no nickname field). 
+Your folder setup should look now like this:
 
-The first line is !EmailAccount because for some built in types, we create custom objects. In this case it is the EmailAccount object that lets us read and send emails.
-
-For other objects the Yaml parser will simply create a generic object (built using Maps and Lists).
+     emailscript
+          emailscript.jar
+          config
+               MyEmail.yml
 
 # Running scripts
 
-Your are now ready to run a script. Make sure you are in the emailscript folder and then run the command:
+Your are now ready to run a script. Copy the examples/list.groovy file to your emailscript folder
+
+Make sure you are in your emailscript folder and then run the command:
 
     java -jar emailscript.jar list.groovy  
 
@@ -65,13 +72,15 @@ You should see a listing of the ten most recent emails in your inbox. Something 
 
 Congratulations! You have run your first script. 
 
+## How do scripts work
+
 Let's take a look at the actual script:
 
     def emails = MyEmail.foreach(10){ email ->                                                                                                                                                   
         println("from: ${email.from} subject: {email.subject}") 
     }
 
-Again, the "MyEmail" variable comes from your config file. You control the name that appears in your script in one of two ways. If there is a "nickname" property, Emailscript uses that. Otherwise Emailscript will use the filename of the .yml file.
+The "MyEmail" variable comes from your config file. You control the name that appears in your script in one of two ways. If there is a "nickname" property, Emailscript uses that. Otherwise Emailscript will use the filename of the .yml file.
 
 If you change the nickname to, say, "Gmail" then your script would then need to look like this:
 
@@ -98,11 +107,20 @@ Note there are some injected objects into the script:
 * logger - this logs to both a file and the console. The log file is the name of the script ending with ".log". So in this case it's list.log
 * Helper - this object has various useful utilities. We are using its "toBytes()" function to nicely format byte values.
 
+## More about config
+
+Any yaml files in your config directory is available to any of your scripts. The constructed yaml object gets the name specified by the nickname field (or the file name if there is no nickname field). 
+
+Emailscript has some built in types (eg. !EmailAccount, !GoogleContacts, !Indexer) that you access by putting, for example, !EmailAccount in the first line.
+
+The first line in MyMail.yml is !EmailAccount because for some built in types, we create custom objects. In this case it is the EmailAccount object that lets us read and send emails.
+
+For other objects the Yaml parser will simply create a generic object (built using Maps and Lists).
+
 ## Next steps
 
 I've added a number of useful, working scripts. They demonstrate all the core features of Emailscript.
 
 [Go here](https://github.com/OdysseusLevy/emailscript/wiki/Examples) to start exploring them.
-
 
 
