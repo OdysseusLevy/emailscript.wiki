@@ -18,9 +18,11 @@ Unzip the zip file. It will create a directory called "emailscript". Cd into thi
 
 ## Configuration
 
-At a minimum you need to tell Emailscript how to log in to your email server. All config files are kept in the config directory. A sample Email Account config file is included in the examples. 
+At a minimum you need to tell Emailscript how to log in to your email server. Emailscript uses yaml files to handle configurations. Yaml, if you are unfamiliar with it, is like an improved json.
 
-Edit the config/MyEmail.yml file. Put in your server's IMAP (and optionally SMTP) host
+All config files are kept in the config directory. A sample Email Account config file is included in examples/config directory.
+
+Create a config/MyEmail.yml file. Put in your server's IMAP (and optionally SMTP) host
 
 For example, if you have a gmail email account the settings would look something like:
 
@@ -31,7 +33,11 @@ For example, if you have a gmail email account the settings would look something
     password: Your password
     smtpHost: smtp.gmail.com
 
-You can add any yaml files you like and they will be available to your scripts. In the case of email accounts the first line has to be !EmailAccount so that yaml knows to create a special EmailAccount object. If you don't have a line like that at the top, Yaml will simply create a generic object (Maps and Lists).
+Note that any yaml files in your config directory are available to any of your scripts. The constructed yaml object gets the name specified by the nickname field (or the file name if there is no nickname field). 
+
+The first line is !EmailAccount because for some built in types, we create custom objects. In this case it is the EmailAccount object that lets us read and send emails.
+
+For other objects the Yaml parser will simply create a generic object (built using Maps and Lists).
 
 # Running scripts
 
@@ -61,11 +67,11 @@ Congratulations! You have run your first script.
 
 Let's take a look at the actual script:
 
-    def emails = MyEmail.getEmails(10)                                                                                                                                                   
-    for(email in emails){
-    println("from: ${email.from} subject: {email.subject}") }
+    def emails = MyEmail.foreach(10){ email ->                                                                                                                                                   
+        println("from: ${email.from} subject: {email.subject}") 
+    }
 
-The "MyEmail" variable comes from your config file. You control the name that appears in your script in one of two ways. If there is a "nickname" property, Emailscript uses that. Otherwise Emailscript will use the filename of the .yml file.
+Again, the "MyEmail" variable comes from your config file. You control the name that appears in your script in one of two ways. If there is a "nickname" property, Emailscript uses that. Otherwise Emailscript will use the filename of the .yml file.
 
 If you change the nickname to, say, "Gmail" then your script would then need to look like this:
 
