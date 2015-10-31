@@ -84,14 +84,12 @@ The "MyEmail" variable comes from your config file. You control the name that ap
 
 If you change the nickname to, say, "Gmail" then your script would then need to look like this:
 
-    def emails = Gmail.getEmails(10)                                                                                                                                                   
-    for(email in emails){
-    println("from: ${email.from} subject: {email.subject}") }
+    def emails = Gmail.getEmails(10){ email ->                                                                                                                                                   
+        println("from: ${email.from} subject: {email.subject}") }
 
 Let's try a variation of this script:
 
-    def emails = MyEmail.getEmails()
-    for(email in emails){
+    MyEmail.foreach(){
         logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} \
             subject: ${email.subject} size: ${Helper.toBytes(email.size)}")}
 
@@ -102,7 +100,7 @@ This script will pull all emails from you inbox. For each mails it logs the foll
 * subject field
 * size of message (formatted in KB's, MB's, etc.).
 
-Note there are some injected objects into the script:
+Note there are some injected objects in this script:
 
 * logger - this logs to both a file and the console. The log file is the name of the script ending with ".log". So in this case it's list.log
 * Helper - this object has various useful utilities. We are using its "toBytes()" function to nicely format byte values.
@@ -110,8 +108,6 @@ Note there are some injected objects into the script:
 ## More about config
 
 Any yaml files in your config directory is available to any of your scripts. The constructed yaml object gets the name specified by the nickname field (or the file name if there is no nickname field). 
-
-Emailscript has some built in types (eg. !EmailAccount, !GoogleContacts, !Indexer) that you access by putting, for example, !EmailAccount in the first line.
 
 The first line in MyMail.yml is !EmailAccount because for some built in types, we create custom objects. In this case it is the EmailAccount object that lets us read and send emails.
 
