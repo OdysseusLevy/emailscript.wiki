@@ -18,6 +18,8 @@ I wrote Emailscript because I had an email problem. I had thousands of emails in
 
 The very first question to get answered was who is clogging up my inbox?
 
+For this one you need to copy over examples/counts.groovy and examples/table.ms (this is for templating the results)
+
 If you run
 
     java -jar emailscript.jar counts.groovy
