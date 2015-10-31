@@ -44,7 +44,7 @@ Your folder setup should look now like this:
           config
                MyEmail.yml
 
-# Running scripts
+## Running scripts
 
 Your are now ready to run a script. Copy the examples/list.groovy file to your emailscript folder
 
@@ -72,7 +72,7 @@ You should see a listing of the ten most recent emails in your inbox. Something 
 
 Congratulations! You have run your first script. 
 
-## How do scripts work
+## How scripts work
 
 Let's take a look at the actual script:
 
@@ -84,16 +84,19 @@ The "MyEmail" variable comes from your config file. You control the name that ap
 
 If you change the nickname to, say, "Gmail" then your script would then need to look like this:
 
-    def emails = Gmail.getEmails(10){ email ->                                                                                                                                                   
+    def emails = Gmail.foreach(10){ email ->                                                                                                                                                   
         println("from: ${email.from} subject: {email.subject}") }
 
-Let's try a variation of this script:
+You call foreach() on your EmailAccount. The "10" tells us to grab the 10 most recent emails. Then the closure ({email -> ...}) is run against every email found.
+
+We can add a lot more information if we want. Let's try a variation of this script:
 
     MyEmail.foreach(){
         logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo} from: ${email.from} \
             subject: ${email.subject} size: ${Helper.toBytes(email.size)}")}
 
 This script will pull all emails from you inbox. For each mails it logs the following
+
 * weeks old this email is
 * days old this email is
 * from field
