@@ -6,8 +6,7 @@ I'm most comfortable using Groovy so that is what the examples are written in. I
 
 This is a good script to start with because it is so simple. It just logs what is in your inbox. I already talk about them in the overview, so here is the code:
 
-    def emails = MyEmail.getEmails()
-    for(email in emails){
+    MyEmails.foreach(){
       logger.info("weeks ago: ${email.weeksAgo} days ago: ${email.daysAgo}" +
                   "from: ${email.from} subject: ${email.subject} " +
                   "is read?: ${email.isRead} size: ${Helper.toBytes(email.size)}")
